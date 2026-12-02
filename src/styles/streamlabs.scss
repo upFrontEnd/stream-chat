@@ -1,12 +1,26 @@
 // ── Entrée dédiée au build CLI (sass → style.css) ──────────────
 // Ce fichier N'est PAS importé par Vite.
-// Il configure les variables Streamlabs avant que les partials les lisent,
-// grâce au mécanisme @use ... with () du module system SCSS.
+//
+// Le style.css compilé est chargé via @import depuis GitHub Pages.
+// Streamlabs ne remplace les tokens {xxx} QUE dans le champ "Custom CSS",
+// pas dans un fichier importé : on ne peut donc pas écrire {message_hide_delay}
+// ici (le navigateur rejetterait toute la déclaration `animation`).
+//
+// À la place, on utilise des custom properties CSS (avec une valeur de repli),
+// que le champ Custom CSS de Streamlabs définit avec les vrais tokens :
+//
+//   @import url('https://upfrontend.github.io/stream-chat/style.css');
+//   :root {
+//     --sl-background-color: {background_color};
+//     --sl-font-size: {font_size};
+//     --sl-text-color: {text_color};
+//     --sl-hide-delay: {message_hide_delay};
+//   }
 @use 'variables' with (
-  $sl-background-color: '{background_color}',
-  $sl-font-size:        '{font_size}',
-  $sl-text-color:       '{text_color}',
-  $sl-hide-delay:       '{message_hide_delay}'
+  $sl-background-color: var(--sl-background-color, transparent),
+  $sl-font-size:        var(--sl-font-size, 16px),
+  $sl-text-color:       var(--sl-text-color, #ffffff),
+  $sl-hide-delay:       var(--sl-hide-delay, 30s)
 );
 
 @use 'base';

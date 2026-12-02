@@ -50,7 +50,16 @@ Dans les paramètres du widget **Chat Box** de Streamlabs, collez dans le champ 
 
 ```css
 @import url('https://upfrontend.github.io/stream-chat/style.css');
+
+:root {
+  --sl-background-color: {background_color};
+  --sl-font-size: {font_size};
+  --sl-text-color: {text_color};
+  --sl-hide-delay: {message_hide_delay};
+}
 ```
+
+> Streamlabs ne remplace les tokens `{...}` que dans ce champ, pas dans le fichier importé : c'est pour ça qu'ils sont passés au `style.css` via des variables CSS.
 
 > Chaque `git push` met à jour le style en production automatiquement.
 

@@ -14,9 +14,9 @@ body {
   background: linear-gradient(to right, #000000, #152331); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
   font-family: "Roboto", sans-serif;
   font-weight: 700;
-  font-size: {font_size};
+  font-size: var(--sl-font-size, 16px);
   line-height: 1.5em;
-  color: {text_color};
+  color: var(--sl-text-color, #ffffff);
 }
 
 @keyframes fadeInRight {
@@ -50,7 +50,7 @@ body {
 }
 #log > div {
   margin: 1em;
-  animation: fadeInRight 0.3s ease forwards, fadeOut 0.5s ease {message_hide_delay} forwards;
+  animation: fadeInRight 0.3s ease forwards, fadeOut 0.5s ease var(--sl-hide-delay, 30s) forwards;
 }
 #log > div.deleted {
   visibility: hidden;
