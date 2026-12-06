@@ -13,6 +13,10 @@ $message-bg:    #ffffff;
 $message-color: #242424;
 $name-color:    #ffffff;
 
+// ── Dimensions ──────────────────────────────────────────────────
+// Surchargeable sans rebuild via `--chat-max-width` dans le Custom CSS
+$chat-max-width: var(--chat-max-width, 700px);
+
 // ── Typographie ─────────────────────────────────────────────────
 $font-family: 'Roboto', sans-serif;
 $line-height: 1.5em;

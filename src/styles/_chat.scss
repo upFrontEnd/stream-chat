@@ -21,6 +21,9 @@
   left: 0;
   padding: 0 10px 10px;
   width: 100%;
+  // Largeur max du chat, réglable depuis le Custom CSS Streamlabs
+  // (--chat-max-width) pour ne jamais dépasser la zone visible de la source OBS
+  max-width: #{$chat-max-width};
 
   > div {
     margin: 1em;
@@ -69,12 +72,18 @@
   // Message
   .message {
     color: $message-color;
-    background: linear-gradient(to right, $message-bg 50%, transparent 100%);
+    // Fond blanc plein sous le texte, fondu seulement dans le padding de droite
+    // (sinon la fin des longs messages sur plusieurs lignes devient illisible)
+    background: linear-gradient(to right, $message-bg calc(100% - 4em), transparent 100%);
     font-weight: normal;
     border-left: 5px solid $accent-start;
     padding: 1.5em 4em 0.3em 0.8em;
-    word-wrap: break-word;
-    width: max-content;
+    // Largeur = contenu, mais jamais plus large que le widget : les longs
+    // messages passent à la ligne au lieu d'être coupés par overflow: hidden
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    overflow-wrap: anywhere; // coupe aussi les mots/URL sans espaces
     text-shadow:
       -1px -1px 0 #fff,
        1px -1px 0 #fff,

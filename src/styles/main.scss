@@ -1,2 +1,10 @@
 @use 'base';
 @use 'chat';
+
+// Dev uniquement : même taille que la source navigateur dans OBS (800x600)
+body {
+  position: relative;
+  width: 800px;
+  height: 600px;
+  outline: 1px dashed rgba(255, 255, 255, 0.3);
+}

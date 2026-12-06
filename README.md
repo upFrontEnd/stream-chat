@@ -56,8 +56,11 @@ Dans les paramètres du widget **Chat Box** de Streamlabs, collez dans le champ 
   --sl-font-size: {font_size};
   --sl-text-color: {text_color};
   --sl-hide-delay: {message_hide_delay};
+  --chat-max-width: 700px; /* optionnel : largeur max du chat */
 }
 ```
+
+> `--chat-max-width` limite la largeur du chat (700px par défaut). Les messages plus longs passent à la ligne. À régler selon la largeur visible de la source dans OBS.
 
 > Streamlabs ne remplace les tokens `{...}` que dans ce champ, pas dans le fichier importé : c'est pour ça qu'ils sont passés au `style.css` via des variables CSS.
 
